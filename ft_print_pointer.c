@@ -6,31 +6,45 @@
 /*   By: obsaleh <obsaleh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 14:03:26 by obsaleh           #+#    #+#             */
-/*   Updated: 2026/11/15 16:56:05 by obsaleh          ###   ########.fr       */
+/*   Updated: 2026/11/20 22:07:21 by obsaleh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printf.h"
+#include "ft_printf.h"
 
-void ft_print_hex(unsigned long address)
+static int	ft_print_hex(unsigned long address)
 {
-    char *hex;
-    unsigned long val;
+	char	*hex;
+	int		count;
+	int		ret;
 
-    hex = "0123456789abcdef";
-
-    if (address >= 16)
-        ft_print_hex(address / 16);
-
-    val = address % 16;
-    write(1, &hex[val], 1);
+	hex = "0123456789abcdef";
+	count = 0;
+	if (address >= 16)
+	{
+		ret = ft_print_hex(address / 16);
+		if (ret == -1)
+			return (-1);
+		count += ret;
+	}
+	ret = ft_print_char(hex[address % 16], 1);
+	if (ret == -1)
+		return (-1);
+	return (count + 1);
 }
 
-void	ft_print_pointer(void *p)
+int	ft_print_pointer(void *p)
 {
 	unsigned long	address;
+	int				count;
 
+	if (!p)
+		return (ft_print_str("(nil)", 1));
 	address = (unsigned long)p;
-	write(1, "0x", 2);
-	ft_print_hex(address);
+	if (write(1, "0x", 2) == -1)
+		return (-1);
+	count = ft_print_hex(address);
+	if (count == -1)
+		return (-1);
+	return (count + 2);
 }

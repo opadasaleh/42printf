@@ -6,23 +6,27 @@
 /*   By: obsaleh <obsaleh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 17:08:37 by obsaleh           #+#    #+#             */
-/*   Updated: 2026/11/15 19:50:24 by obsaleh          ###   ########.fr       */
+/*   Updated: 2026/11/20 21:21:09 by obsaleh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printf.h"
+#include "ft_printf.h"
 
-static void	ft_putchar_fd(char c, int fd)
+int	ft_putunnbr_fd(unsigned int n, int fd)
 {
-	write(fd, &c, 1);
-}
+	int	ret;
+	int	count;
 
-void	ft_putunnbr_fd(unsigned int n, unsigned int fd)
-{
-	unsigned int	nb;
-
-	nb = n;
-	if (nb > 9)
-		ft_putnbr_fd(nb / 10, fd);
-	ft_putchar_fd((nb % 10) + '0', fd);
+	count = 0;
+	if (n > 9)
+	{
+		ret = ft_putunnbr_fd(n / 10, fd);
+		if (ret == -1)
+			return (-1);
+		count += ret;
+	}
+	ret = ft_print_char((char)((n % 10) + '0'), fd);
+	if (ret == -1)
+		return (-1);
+	return (count + 1);
 }

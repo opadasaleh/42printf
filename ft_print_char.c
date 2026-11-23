@@ -6,13 +6,15 @@
 /*   By: obsaleh <obsaleh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:26:12 by obsaleh           #+#    #+#             */
-/*   Updated: 2026/11/13 13:56:13 by obsaleh          ###   ########.fr       */
+/*   Updated: 2026/11/20 22:07:35 by obsaleh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printf.h"
+#include "ft_printf.h"
 
-void	ft_print_char(int c, int fd)
+int	ft_print_char(int c, int fd)
 {
-	write(fd, &c, 1);
+	if (write(fd, &c, 1) == -1)
+		return (-1);
+	return (1);
 }

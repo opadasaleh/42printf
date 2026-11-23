@@ -6,16 +6,15 @@
 /*   By: obsaleh <obsaleh@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 13:49:36 by obsaleh           #+#    #+#             */
-/*   Updated: 2026/11/13 13:55:58 by obsaleh          ###   ########.fr       */
+/*   Updated: 2026/11/20 22:07:17 by obsaleh          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "printf.h"
+#include "ft_printf.h"
 
-size_t	ft_strlen(char *s)
+static size_t	ft_strlen(char *s)
 {
-
-	size_t j;
+	size_t	j;
 
 	j = 0;
 	while (s[j])
@@ -23,16 +22,18 @@ size_t	ft_strlen(char *s)
 	return (j);
 }
 
-void	ft_print_str(char *s, int fd)
+int	ft_print_str(char *s, int fd)
 {
-	size_t i;
+	size_t	i;
 
 	if (!s)
-		return;
+		s = "(null)";
 	i = 0;
 	while (i < ft_strlen(s))
 	{
-		ft_print_char(s[i], fd);
+		if (ft_print_char(s[i], fd) == -1)
+			return (-1);
 		i++;
 	}
+	return ((int)i);
 }
