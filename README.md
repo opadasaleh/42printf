@@ -54,7 +54,7 @@ Compile:
 cc main.c libftprintf.a
 ```
 
-## Algorithm and Data Structure
+## Details
 
 The `ft_printf` function scans the format string character by character.
 When it finds a `%`, it checks the following character to determine which
