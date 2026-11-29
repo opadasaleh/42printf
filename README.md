@@ -54,6 +54,24 @@ Compile:
 cc main.c libftprintf.a
 ```
 
+## Algorithm and Data Structure
+
+The `ft_printf` function scans the format string character by character.
+When it finds a `%`, it checks the following character to determine which
+conversion to perform.
+
+Variadic arguments are handled using `va_list`, `va_start`, `va_arg`, and
+`va_end`. Each conversion retrieves the corresponding argument with the
+appropriate type and sends it to a dedicated printing function.
+
+The project does not use complex data structures. It mainly uses the format
+string, a `va_list` to access variadic arguments, and recursive functions for
+printing decimal, unsigned decimal, and hexadecimal numbers.
+
+Recursion is used to print numbers from the most significant digit to the
+least significant digit while keeping track of the number of characters
+written.
+
 ## Resources
 
 I used the 42 `ft_printf` subject and C documentation to understand the project.
